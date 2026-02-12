@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Paiement - Lorem Ipsum 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header" style="position: relative; background: var(--color-bg);">
+        <div class="container header-container">
+            <a href="/index.html" class="logo">
+                <span class="logo-text">LOREM<span class="highlight">IPSUM</span></span>
+            </a>
+            <div class="checkout-steps">
+                <span class="step completed">1. Choix</span>
+                <span class="step active">2. Paiement</span>
+                <span class="step">3. Confirmation</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="checkout-section">
+        <div class="container checkout-container">
+            <div class="checkout-form-col">
+                <h2>Finaliser votre commande</h2>
+                <form id="payment-form" action="/confirmation.html" method="GET">
+
+                    <div class="form-section">
+                        <h3>Informations Personnelles</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fn">Prénom</label>
+                                <input type="text" id="fn" name="first_name" required class="form-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="ln">Nom</label>
+                                <input type="text" id="ln" name="last_name" required class="form-input">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Professionnel</label>
+                            <input type="email" id="email" name="email" required class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Paiement Sécurisé</h3>
+                        <div class="card-mock">
+                            <div class="form-group">
+                                <label for="cc">Numéro de carte</label>
+                                <input type="text" id="cc" placeholder="4242 4242 4242 4242" class="form-input"
+                                    maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="exp">Expiration</label>
+                                    <input type="text" id="exp" placeholder="MM/YY" class="form-input" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cvc">CVC</label>
+                                    <input type="text" id="cvc" placeholder="123" class="form-input" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full btn-large" id="btn-pay">Payer <span
+                            id="pay-amount">0€</span></button>
+                    <p class="secure-note">🔒 Paiement sécurisé (Simulation SSL 256-bit)</p>
+                </form>
+            </div>
+
+            <div class="checkout-summary-col">
+                <div class="summary-card">
+                    <h3>Résumé</h3>
+                    <div class="summary-row">
+                        <span id="product-name">Pass Inconnu</span>
+                        <span id="product-price">0€</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Frais de gestion</span>
+                        <span>5.00€</span>
+                    </div>
+                    <hr>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="total-price">0€</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1540575467063-178a50cc6df6?auto=format&fit=crop&w=400&q=80"
+                        alt="Event" class="summary-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Simple mock logic to populate prices based on URL param
+        const params = new URLSearchParams(window.location.search);
+        const passType = params.get('pass');
+
+        const products = {
+            'startup': { name: 'Startup Pass', price: 290 },
+            'attendee': { name: 'Attendee Pass', price: 490 },
+            'investor': { name: 'Investor Pass', price: 890 }
+        };
+
+        const product = products[passType] || products['attendee']; // Default to attendee
+
+        document.getElementById('product-name').textContent = product.name;
+        document.getElementById('product-price').textContent = product.price + '€';
+        document.getElementById('total-price').textContent = (product.price + 5) + '€';
+        document.getElementById('pay-amount').textContent = (product.price + 5) + '€';
+
+        // Mock payment form handling
+        document.getElementById('payment-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            // Simulate processing
+            const btn = document.getElementById('btn-pay');
+            btn.innerHTML = '<span class="spinner"></span> Traitement...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Redirect to confirmation with params for tracking
+                window.location.href = '/confirmation.html?transaction_id=ORD-' + Math.floor(Math.random() * 10000) + '&sku=' + (passType || 'attendee') + '&value=' + (product.price + 5);
+            }, 2000);
+        });
+    </script>
+
+    <style>
+        .checkout-section {
+            padding: 50px 0;
+            background: #0f141f;
+            min-height: 100vh;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+        }
+
+        .checkout-steps {
+            display: flex;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+        }
+
+        .checkout-steps .active {
+            color: var(--color-primary);
+            font-weight: bold;
+        }
+
+        .checkout-steps .completed {
+            color: #4ade80;
+        }
+
+        .form-section {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .form-section h3 {
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .summary-card {
+            background: white;
+            color: #111;
+            padding: 25px;
+            border-radius: 8px;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-row.total {
+            font-weight: 900;
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+
+        .summary-img {
+            width: 100%;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .secure-note {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-card {
+                order: -1;
+                margin-bottom: 20px;
+                position: static;
+            }
+        }
+    </style>
+
+</body>
+
+</html>

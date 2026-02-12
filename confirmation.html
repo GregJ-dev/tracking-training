@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Confirmation - Lorem Ipsum 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Tracking DataLayer Prep -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('transaction_id')) {
+            window.dataLayer.push({
+                event: 'purchase',
+                ecommerce: {
+                    transaction_id: params.get('transaction_id'),
+                    value: params.get('value'),
+                    currency: 'EUR',
+                    items: [{
+                        item_id: params.get('sku'),
+                        item_name: 'Lorem Ipsum Pass',
+                        price: params.get('value')
+                    }]
+                }
+            });
+            console.log('Purchase Event Pushed to DataLayer', window.dataLayer);
+        }
+    </script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="/index.html" class="logo">
+                <span class="logo-text">LOREM<span class="highlight">IPSUM</span></span>
+            </a>
+        </div>
+    </header>
+
+    <section class="confirmation-section">
+        <div class="container confirmation-content">
+            <div class="success-icon">🎉</div>
+            <h1>Commande Confirmée !</h1>
+            <p class="order-id">Numéro de commande: <span id="order-ref">...</span></p>
+            <p>Merci pour votre inscription à Lorem Ipsum 2026. Vous recevrez vos billets par email sous peu.</p>
+
+            <div class="next-steps">
+                <h3>Prochaines étapes</h3>
+                <ul>
+                    <li>Consultez votre email de confirmation</li>
+                    <li>Téléchargez l'application Lorem Ipsum</li>
+                    <li>Préparez votre agenda</li>
+                </ul>
+            </div>
+
+            <a href="/index.html" class="btn btn-primary">Retour à l'accueil</a>
+        </div>
+    </section>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        document.getElementById('order-ref').textContent = urlParams.get('transaction_id') || 'ORD-XXXX';
+    </script>
+
+    <style>
+        .confirmation-section {
+            padding: 150px 0 100px;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .confirmation-content {
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .order-id {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-secondary);
+            margin: 20px 0;
+        }
+
+        .next-steps {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+
+        .next-steps h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .next-steps li {
+            margin-bottom: 5px;
+            list-style-type: disc;
+            margin-left: 20px;
+            color: var(--color-text-muted);
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+
+</body>
+
+</html>

@@ -1,0 +1,28 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/tickets",
+        "destination": "/tickets.html"
+      },
+      {
+        "source": "/checkout",
+        "destination": "/checkout.html"
+      },
+      {
+        "source": "/confirmation",
+        "destination": "/confirmation.html"
+      },
+      {
+        "source": "/speakers",
+        "destination": "/speakers.html"
+      }
+    ]
+  }
+}
